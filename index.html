@@ -4,82 +4,115 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eileen Tjan — Creative Director, OTHER STUDIO</title>
-<meta name="description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, and culture, through OTHER STUDIO, her independent office.">
+<meta name="description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, technology, art, and culture, through OTHER STUDIO, her independent office.">
 <link rel="canonical" href="https://eileentjan.com/">
 <meta name="author" content="Eileen Tjan">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Eileen Tjan">
 <meta property="og:title" content="Eileen Tjan — Creative Director, OTHER STUDIO">
-<meta property="og:description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, and culture, through OTHER STUDIO, her independent office.">
+<meta property="og:description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, technology, art, and culture, through OTHER STUDIO, her independent office.">
 <meta property="og:url" content="https://eileentjan.com/">
 <meta property="og:image" content="https://eileentjan.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Eileen Tjan — Creative Director, OTHER STUDIO">
-<meta name="twitter:description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, and culture, through OTHER STUDIO, her independent office.">
+<meta name="twitter:description" content="Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, technology, art, and culture, through OTHER STUDIO, her independent office.">
 <meta name="twitter:image" content="https://eileentjan.com/assets/og.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Eileen Tjan", "url": "https://eileentjan.com/", "jobTitle": "Creative Director", "description": "Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, and culture, through OTHER STUDIO, her independent office.", "worksFor": {"@type": "Organization", "name": "OTHER STUDIO"}, "image": "https://eileentjan.com/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/eileen-tjan-49b70a50/", "https://www.instagram.com/ileensan/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Eileen Tjan", "url": "https://eileentjan.com/", "jobTitle": "Creative Director", "description": "Eileen Tjan is a creative director building a multidisciplinary practice across strategy, design, technology, art, and culture, through OTHER STUDIO, her independent office.", "worksFor": {"@type": "Organization", "name": "OTHER STUDIO"}, "image": "https://eileentjan.com/assets/og.jpg", "sameAs": ["https://www.linkedin.com/in/eileen-tjan-49b70a50/", "https://www.instagram.com/ileensan/"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;700&family=Coral+Pixels&display=swap" rel="stylesheet">
 <style>
 /* VOICE  quiet gallery wall: one object, one paragraph, lots of air
    IDEA   a shop window: a sculpture on a plinth you can nudge, never spin
    PICTURE the 3D object, tilting toward the cursor within a small cone
    COLOUR and TYPE  white ground, black ink; Archivo Expanded Black for the name, Inter for text
    LAYOUT object + bio centred, contact + barcode (hover: credits ticker) + thumbnail ticker at the foot */
-:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#555}
+:root{color-scheme:light;--bg:#fff;--ink:#A3A5AA;--solid:#0a0a0a;--mute:#A3A5AA}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
 a{color:inherit}
+html{cursor:url(assets/cursor.png) 1 1,auto}
+a,button,#stage,.thumbs,.thumbs *{cursor:url(assets/cursor.png) 1 1,pointer}
+/* in-page cursor: white artwork + difference blending = black on white, white on black, inverted over images */
+html.dc,html.dc *{cursor:none!important}
+#cursor{position:fixed;left:0;top:0;width:35px;height:46px;pointer-events:none;z-index:9999;mix-blend-mode:difference;
+  background:url(assets/cursor-white.png) 0 0/35px 46px no-repeat;
+  background-image:image-set(url(assets/cursor-white.png) 1x,url(assets/cursor-white@3x.png) 3x);
+  opacity:0;transition:opacity .15s;will-change:transform}
+#cursor.on{opacity:1}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* ---------- marquees ---------- */
 .marquee{overflow:hidden;white-space:nowrap;position:relative}
 .marquee .track{display:inline-flex;width:max-content;animation:scroll var(--dur,40s) linear infinite}
-.thumbs:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-.barcode{position:relative;display:inline-block;height:28px;color:var(--ink);text-decoration:none;vertical-align:top;
-  background:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.barcode:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.barcode{position:relative;display:inline-block;height:28px;color:var(--solid);text-decoration:none;vertical-align:top;
+  background:none;border:0;padding:0;margin:0;font:inherit;-webkit-tap-highlight-color:transparent}
+.barcode:focus-visible{outline:2px solid var(--solid);outline-offset:4px}
 .barcode .bars{display:block;height:100%}
 .barcode .bars svg{height:100%;display:block}
 /* credits ticker living inside the barcode's box: black on white, wiped in left to right */
-.credits{position:absolute;inset:0;background:var(--bg);color:var(--ink);font-size:11px;line-height:28px;white-space:nowrap;
+.credits{position:absolute;inset:0;background:var(--bg);color:var(--solid);font-size:12px;line-height:28px;white-space:nowrap;
   opacity:0;filter:blur(5px);transition:opacity .3s,filter .35s}
 .credits .track{animation-play-state:paused;align-items:center;height:100%}
-.barcode .bars{transition:filter .4s,opacity .3s .15s}
-.barcode.on .bars{filter:blur(2.5px);opacity:0}
-.barcode.on .credits{opacity:1;filter:blur(0);transition:opacity .35s .25s,filter .45s .25s}
+.barcode .bars{transition:filter .4s,opacity .35s}
+.barcode.on .bars{filter:blur(2.5px);opacity:0;transition:filter .5s .1s,opacity .3s .42s}
+.barcode.on .credits{opacity:1;filter:blur(0);transition:opacity .4s .45s,filter .55s .45s}
 .barcode.on .credits .track{animation-play-state:running}
 .credits .group{display:inline-flex;align-items:center;gap:6px;padding-right:28px}
 .credits b{font-weight:700}
 .credits .logos{display:inline-flex;align-items:center;gap:12px;margin-left:6px}
-.credits .logos img{display:block;width:auto;height:10px}
-.credits .logos .l-icon{height:15px}.credits .logos .l-apple{height:12px}.credits .logos .l-nike{height:8px}
+.credits .logos img{display:block;width:auto}
 
-.thumbs{height:51px;margin-top:22px}
-.thumbs .track{height:100%}
-.thumbs a,.thumbs .ph,.thumbs .tile{display:block;flex:none;width:92px;height:51px;overflow:hidden;background:#eee}
+.thumbs{--tw:92px;--th:51px;height:var(--th);margin-top:22px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.thumbs .track{height:100%;animation:none;will-change:transform}
+.thumbs a,.thumbs .ph,.thumbs .tile{display:block;flex:none;width:var(--tw);height:var(--th);overflow:hidden;background:#eee}
+.thumbs .band{display:flex;flex:none;height:100%}
+.thumbs .band{padding-inline:0}
+.thumbs .band i{display:block;flex:none;height:100%}
+.thumbs.dragging a{pointer-events:none}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.thumbs a:hover img{transform:scale(1.08)}
+.thumbs a:hover img,.thumbs .tile:hover img{transform:scale(1.08)}
+.thumbs.dragging img{transform:none!important}
 
 /* ---------- hero ---------- */
 main{flex:1;display:grid;place-items:center;padding:24px max(5vw,16px)}
 .hero{position:relative;top:-35px;display:grid;justify-items:center;gap:clamp(20px,3vw,36px);max-width:600px;text-align:center}
-#stage{width:clamp(240px,28vw,380px);aspect-ratio:1/1.15;cursor:pointer;touch-action:pan-y;position:relative}
-#stage.drag{cursor:grabbing}
+#stage{width:clamp(240px,28vw,380px);aspect-ratio:1/1.15;touch-action:pan-y;position:relative}
 #stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
 #stage .load{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mute)}
 .bio{margin:-22px 0 0;font-size:13.5px;line-height:1.45;text-wrap:balance}
+@font-face{font-family:Moca;src:url(assets/fonts/Moca-Black.woff2) format("woff2"),url(assets/fonts/Moca-Black.woff) format("woff");font-weight:900;font-style:normal;font-display:swap}
 .name{font:inherit;text-decoration:none;
-  font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.02em;font-size:1.05em}
-.soon{margin:-58px 0 -52px;padding-block:70px;line-height:1.2;overflow:visible;position:relative;z-index:2;pointer-events:none}
+  font-family:Moca,Archivo,sans-serif;font-weight:900;letter-spacing:.03em;font-size:1.05em}
+.soon{margin:-58px 0 -52px;padding-block:70px;line-height:1.2;overflow:visible;position:relative;z-index:2;pointer-events:none;
+  /* a soft highlight that follows the cursor, painted only inside the letters */
+  --sx:-400px;--sy:50%;
+  background:radial-gradient(64px 44px at var(--sx) var(--sy),#f1f2f4 0%,#c9ccd2 34%,#8b8e95 52%,var(--ink) 72%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;transition:--sx .25s ease-out,--sy .25s ease-out}
+html.inverted .soon{background-image:radial-gradient(64px 44px at var(--sx) var(--sy),#0e0d0b 0%,#36332d 34%,#74716a 52%,var(--ink) 72%)}
+@property --sx{syntax:'<length>';inherits:false;initial-value:-400px}
+@property --sy{syntax:'<length-percentage>';inherits:false;initial-value:50%}
 .email{font-weight:700}
 .scramble.scrambling{display:inline-block;white-space:nowrap;overflow:visible;text-align:left}
+/* inner voice: thoughts that drift in and out around her head, only on the inverted page.
+   The whole page is inverted by a filter, so colours here are written as their opposites:
+   #dab4a0 shows on screen as #254B5F (deep blue-teal), with a matching soft glow. */
+#musings{position:absolute;inset:0;pointer-events:none;z-index:3}
+.musing{position:absolute;width:max-content;max-width:min(230px,58vw);transform:translate(-50%,-50%)}
+.musing span{display:block;font:400 13px/1.45 "Coral Pixels",ui-monospace,Menlo,monospace;letter-spacing:.01em;text-align:center;
+  color:#dab4a0;text-shadow:0 0 12px rgba(218,180,160,.45);opacity:0;animation:haunt var(--dur,12s) ease-in-out forwards}
+@keyframes haunt{
+  0%{opacity:0;filter:blur(9px);transform:translateY(14px)}
+  28%{opacity:.92;filter:blur(0);transform:translateY(2px)}
+  62%{opacity:.85;filter:blur(.4px);transform:translateY(-8px)}
+  100%{opacity:0;filter:blur(12px);transform:translateY(-42px)}}
+@media(prefers-reduced-motion:reduce){@keyframes haunt{0%,100%{opacity:0}30%,70%{opacity:.85}}}
+
 /* cryptic rollover: plain type, letters scramble on hover (see script) */
 .scramble{color:var(--ink);text-decoration:none}
 .scramble .g{filter:blur(1.1px);opacity:.85}
@@ -97,9 +130,9 @@ footer b{font-weight:700}
 
 @media(max-width:600px){
   .bio{font-size:13px}
-  footer p{font-size:11px}
+  footer p,.credits{font-size:11px}
   #stage{width:min(78vw,340px)}
-  .thumbs{height:45px}.thumbs a,.thumbs .ph,.thumbs .tile{width:80px;height:45px}
+  .thumbs{--tw:80px;--th:45px}
 }
 @media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
 </style>
@@ -115,13 +148,13 @@ footer b{font-weight:700}
 <main>
   <div class="hero">
     <div id="stage" aria-label="3D figure of Eileen. Move your cursor or drag to tilt it; click to invert the page." role="img"><span class="load">Loading…</span></div>
-    <p class="bio"><a class="name scramble" id="nameBtn" href="https://www.linkedin.com/in/eileen-tjan-49b70a50/" target="_blank" rel="noopener">EILEEN TJAN</a> is a creative director building a multidisciplinary practice across strategy, design, and culture. Her work is grounded in the belief that creativity gains depth through movement between industries, collaborators, and contexts. Today, Eileen takes on a diversity of projects through OTHER STUDIO, her independent office that turns emerging opportunities into lasting impact.</p>
+    <p class="bio"><a class="name scramble" id="nameBtn" href="https://www.linkedin.com/in/eileen-tjan-49b70a50/" target="_blank" rel="noopener">EILEEN TJAN</a> is a creative director building a multidisciplinary practice across strategy, design, technology, art, and culture. Her work is grounded in the belief that creativity gains depth through movement between industries, collaborators, and contexts. Today, Eileen takes on a diversity of projects through OTHER STUDIO, her independent office that translates the energy of contemporary design and culture into new forms of brand expression.</p>
     <p class="soon" aria-label="Site coming soon"><span aria-hidden="true">~͎̋*_̢̃̒ S͇͓̈̓̂͢i̢͈̠̊ͨ̚̕_̲̗̰̭̦̣͈̾̎̉̆ͦͮͭ͂͞t̢̨͉̠̝͕͈̗̞͍̓͆ͧ̓̈ͪͫ̑̾͛ͪ͘͜͟͠é̸̡̨̟̙̙͉̝̬͎̠͂ͯ̆͆̎͂ͥͭ́ͨ͑ͪ͠͝ C̸̢͖̹̠̹̗̫̲̝̓̾̃̇̅̊̔̋ͤͮ́̚̚͠_o͕̫͔̜̜͒̕m̵̷̢̮̼̫͙̺̟̰͈̲̥͍̙̳͈̜̖̫̟̅͌̎ͨ̌̒̋ͦ͌̈͆͆́̎ͯ͐͌̈́ͨ͗̕͞͠i͉̗͈̲͙̪̗̬̞ͣ̎͌͌̓̐n̴̷̡̧̢̙͍̝͕͖͈̫͙̰͚̲̼̱̹̏ͮ͋̀̅ͭ̀ͪ̆ͯ͘͜͟͡͝ģ̶̵̶͙̰̼͚̮̘̦̹̬͖ͤ̀̂ͪ̀ͪͤ̀̍̀ͩ̋̒̐̋͊̚͘͢͢͝ͅͅ S̴̶̴̡̨̡̢͚͉̪̳̠̻̻͓͇̱͍͂ͯ̑̾ͣ́̂ͧ͆͊͒̀͆ͧ̌̐̌̓́̅͊́̽̍̚ͅö̵̷͔̥͓̱̼̤̻͓̘̱́͐̎ͧ̄̉̓̍̓ͭ̌̂͌͟ͅoͦ̈_̞̜̻͈ͩͮ͘͝_̴̵̧̧̛̱͉̞̭͎͇̝̪͉̑̑̈ͫ̇́ͬ̎͂̋̃̍̉͢͟͠͞͞n̶̵̸̨̛̮̾̿͆͐ͪ̿͋ͦ̋ͩ̈ͥͧͮ̿́͆̋͌͘͜͝͞ͅ *̡̹̖̰͙̘̘ͬͫ̋͒̑̐̒̕͞~̧̛̄</span></p>
   </div>
 </main>
 
 <footer>
-  <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that capture creative momentum. <b><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a> HER</b></p>
+  <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that create cultural momentum. <b><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a></b></p>
   <!-- Barcode: click/tap it and the bars scramble into a ticker of credits (same width). Edit the lists here. -->
   <button type="button" class="barcode" id="barcode" aria-pressed="false" aria-label="Show clients, awards and speaking engagements">
     <span class="bars" id="bars"></span>
@@ -129,11 +162,12 @@ footer b{font-weight:700}
       <span class="track" id="creditsTrack">
         <span class="group"><b>Select Employers &amp; Clients:</b>
           <span class="logos">
-            <img src="assets/logo-openai.png" alt="OpenAI" class="l-openai">
-            <img src="assets/logo-cashapp.png" alt="Cash App" class="l-icon">
-            <img src="assets/logo-square.png" alt="Square" class="l-icon">
-            <img src="assets/logo-apple.png" alt="Apple" class="l-apple">
-            <img src="assets/logo-nike.png" alt="Nike" class="l-nike">
+            <img src="assets/logo-lba.png" alt="LBA" style="height:7.2px;margin-right:-4px">
+            <img src="assets/logo-openai.png" alt="OpenAI" style="height:10.2px">
+            <img src="assets/logo-cashapp.png" alt="Cash App" style="height:14.4px">
+            <img src="assets/logo-square.png" alt="Square" style="height:13.8px">
+            <img src="assets/logo-apple.png" alt="Apple" style="height:12.8px">
+            <img src="assets/logo-nike.png" alt="Nike" style="height:8.8px">
           </span>
         </span>
         <span class="group"><b>Awards:</b> Type Director’s Club, ADDYs, Applied Arts, Berlin Fashion Film Festival Selection, Fashion Film Festival Milan Selection, London Fashion Film Festival Selection, LA Asian Film Festival Selection, Miami Fashion Film Festival Selection, Telly’s</span>
@@ -148,6 +182,112 @@ footer b{font-weight:700}
 <script src="assets/thumbs.js"></script>
 <script>
 {
+  /* ---- custom cursor (mouse / trackpad only) ---- */
+  if (matchMedia('(pointer: fine)').matches) {
+    const cur = document.createElement('div');
+    cur.id = 'cursor';
+    document.body.append(cur);
+    document.documentElement.classList.add('dc');
+    let cx = -100, cy = -100, craf = 0;
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      cx = e.clientX; cy = e.clientY;
+      cur.classList.add('on');
+      if (!craf) craf = requestAnimationFrame(() => { craf = 0; cur.style.transform = `translate3d(${cx - 1}px,${cy - 1}px,0)`; });
+    }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', () => cur.classList.remove('on'));
+  }
+
+  /* ---- sheen on "Site Coming Soon": follows the cursor, never clickable ---- */
+  const soon = document.querySelector('.soon');
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    const r = soon.getBoundingClientRect(), cy = r.top + r.height / 2;
+    const near = e.clientX > r.left - 40 && e.clientX < r.right + 40 && Math.abs(e.clientY - cy) < 70;
+    soon.style.setProperty('--sx', near ? (e.clientX - r.left) + 'px' : '-400px');
+    soon.style.setProperty('--sy', near ? (e.clientY - r.top) + 'px' : '50%');
+  }, { passive: true });
+
+  /* ---- inner voice: in the inverted page, thoughts surface around her head one at a time ---- */
+  const MUSINGS = [
+ "is good taste just collectively validated subjectivity? and if so, is it really very unique?",
+ "what is taste without context?",
+ "perhaps good taste is too agreeable and boundary pushing taste, eclectic and iconoclastic.",
+ "i'm drawn to things that take relationships to understand.",
+ "who decides what is worth looking at?",
+ "can something be ahead of its time without being misunderstood?",
+ "when does discernment become conformity?",
+ "familiarity is not a measure of quality.",
+ "what happens when we remove friction from a passionate process?",
+ "curiosity is both my compass and my detour.",
+ "how much of myself do i lose when i discover something new?",
+ "i have learned a lot through the act of finding my way back.",
+ "is identity discovered, recognized, or consciously constructed?",
+ "i am interested in too many things to become one thing.",
+ "what if coherence is overrated?",
+ "i want to be deliberate without becoming predictable.",
+ "every strength casts weakness in it's shadow.",
+ "overthinking is criticism of someone who thinks deeply.",
+ "what happens when you try to understand yourself through someone else's framework?",
+ "how much of success is compatibility with a system?",
+ "who determines the appropriate depth of thought?",
+ "what happens when the artificial influences our intuition?",
+ "is our intuition still our own? where is the threshold?",
+ "what happens to taste when we increasingly encounter the statistically probable?",
+ "can the exceptional emerge from an approximation of the collective?",
+ "what happens when machines shape the sensibilities that shape machines?",
+ "are we outsourcing expression or developing a new one?",
+ "how does the synthetic reshape our understanding of the authentic?",
+ "what happens to subjectivity in an increasingly homogenized point of view?",
+ "creativity to me, will always be a means of making the internal external.",
+ "what if we cultivated intuition as much as intelligence?",
+ "can expression bridge what language cannot?",
+ "i want to understand what others feel but cannot articulate.",
+ "could aesthetic experiences make us more empathetic?",
+ "what would the world look like if everyone felt creatively capable?",
+ "perhaps art is a way of borrowing another person's subjectivity.",
+ "i am interested in the distance between feeling and being understood.",
+ "can you distinguish genuine preference from conditioned familiarity?"
+];
+  // places around (and sometimes over) her head, as % of the figure's box: [x, y]
+  const SPOTS = [[50, -12], [14, 6], [86, 8], [30, -4], [70, -6], [6, 26], [94, 28], [50, 12], [32, 20], [68, 22], [22, 36], [78, 38]];
+  const PHONE_SPOTS = [[50, -12], [28, -2], [72, 0], [50, 12], [30, 22], [70, 24]];
+  const stageEl = document.getElementById('stage');
+  const layer = document.createElement('div');
+  layer.id = 'musings'; layer.setAttribute('aria-hidden', 'true');
+  stageEl.append(layer);
+  let order = [], idx = 0, lastSpot = -1, timer = 0, live = false;
+  const rand = n => { try { const u = new Uint32Array(1); crypto.getRandomValues(u); return u[0] % n; } catch (_) { return Math.random() * n | 0; } };
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // remember the last thoughts shown (even across visits) and send them to the back of the queue
+  const SEEN_KEY = 'et-musings-seen';
+  const getSeen = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY)) || []; } catch (_) { return []; } };
+  const markSeen = t => { try { const s = getSeen().filter(x => x !== t); s.push(t); localStorage.setItem(SEEN_KEY, JSON.stringify(s.slice(-14))); } catch (_) {} };
+  const freshOrder = () => { const seen = getSeen(), all = shuffle(MUSINGS.slice()); return all.filter(t => !seen.includes(t)).concat(all.filter(t => seen.includes(t))); };
+  const next = () => {
+    if (!live) return;
+    if (idx >= order.length) { order = freshOrder(); idx = 0; }
+    const spots = innerWidth < 600 ? PHONE_SPOTS : SPOTS;
+    let k; do { k = rand(spots.length); } while (k === lastSpot && spots.length > 1);
+    lastSpot = k;
+    const text = order[idx++];
+    markSeen(text);
+    const dur = 9 + Math.min(6, text.length / 18);          // longer thoughts linger longer (9-15s)
+    const wrap = document.createElement('div'), span = document.createElement('span');
+    wrap.className = 'musing';
+    wrap.style.left = spots[k][0] + '%'; wrap.style.top = spots[k][1] + '%';
+    span.textContent = text;
+    span.style.setProperty('--dur', dur + 's');
+    wrap.append(span); layer.append(wrap);
+    span.addEventListener('animationend', () => wrap.remove());
+    timer = setTimeout(next, dur * 1000 * 0.62);                 // the next surfaces while the last one is drifting away
+  };
+  new MutationObserver(() => {
+    const inv = document.documentElement.classList.contains('inverted');
+    if (inv && !live) { live = true; order = freshOrder(); idx = 0; lastSpot = -1; timer = setTimeout(next, 900); }
+    if (!inv && live) { live = false; clearTimeout(timer); layer.replaceChildren(); }
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
   /* ---- cryptic rollover: letters cycle through ASCII, then lock in left to right ---- */
   const GLYPHS = '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`{|}~';
   const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -187,42 +327,68 @@ footer b{font-weight:700}
   const email = document.querySelector('a.email[href^="mailto:"]').getAttribute('href').slice(7);
   const barsEl = document.getElementById('bars');
   let baseW = 0;   // the real barcode's width; scrambled patterns are squeezed to fit it so nothing jumps
+  // rand: false = the real barcode, true = all random, a number = that many characters locked in (the rest random + blurred)
   const drawBars = (rand = false) => {
-    let x = 0, bars = '';
-    for (const ch of ('*' + email.toUpperCase() + '*')) {
-      const c = rand ? Math.random() * 256 | 0 : ch.charCodeAt(0);
+    let x = 0, sharp = '', fuzzy = '';
+    [...('*' + email.toUpperCase() + '*')].forEach((ch, idx) => {
+      const live = rand === true || (typeof rand === 'number' && idx >= rand);
+      const c = live ? Math.random() * 256 | 0 : ch.charCodeAt(0);
       for (let i = 0; i < 5; i++) {
         const w = 1 + ((c >> i) & 1) * 2 + (i % 2);
-        if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="28"/>`;
+        const r = `<rect x="${x}" y="0" width="${w}" height="28"/>`;
+        if (i % 2 === 0) { if (live && typeof rand === 'number') fuzzy += r; else sharp += r; }
         x += w;
       }
       x += 1;
-    }
-    if (!rand) baseW = x;
-    barsEl.innerHTML = `<svg viewBox="0 0 ${x} 28" width="${baseW}" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg>`;
+    });
+    if (rand === false) baseW = x;
+    barsEl.innerHTML = `<svg viewBox="0 0 ${x} 28" width="${baseW}" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">`
+      + `<defs><filter id="bblur" x="-5%" y="-20%" width="110%" height="140%"><feGaussianBlur stdDeviation="1.1 .6"/></filter></defs>`
+      + `${sharp}<g filter="url(#bblur)" opacity=".8">${fuzzy}</g></svg>`;
   };
   drawBars();
   const bc = document.getElementById('barcode');
-  // hover: the bars scramble and blur out while the credits blur into focus (and back on leave)
+  // Rollover: the bars scramble into blurry noise and dissolve into the credits ticker;
+  // on leave the ticker fades and the bars lock back in from left to right (same rhythm as the type).
+  const nChars = email.length + 2;
   let scr = 0;
-  const scrambleBars = (ms, done) => {
+  const noise = ms => {                                    // blurry random bars for `ms`
     cancelAnimationFrame(scr);
-    const t0 = performance.now();
-    let last = 0;
+    const t0 = performance.now(); let last = 0;
     const tick = now => {
-      if (now - last > 45) { drawBars(true); last = now; }
-      if (now - t0 < ms) scr = requestAnimationFrame(tick); else { drawBars(); done && done(); }
+      if (now - last > 45) { drawBars(0); last = now; }
+      if (now - t0 < ms) scr = requestAnimationFrame(tick);
     };
     scr = requestAnimationFrame(tick);
   };
-  const show = () => { if (bc.classList.contains('on')) return; bc.classList.add('on'); if (!noMotion) scrambleBars(450); };
-  const hide = () => { if (!bc.classList.contains('on')) return; bc.classList.remove('on'); if (!noMotion) scrambleBars(300); };
-  // click / tap toggles between the barcode and the credits ticker
-  bc.addEventListener('click', () => {
-    const on = !bc.classList.contains('on');
-    on ? show() : hide();
-    bc.setAttribute('aria-pressed', on);
-  });
+  const lockIn = () => {                                   // blurry → sharp, left to right
+    cancelAnimationFrame(scr);
+    const t0 = performance.now();
+    const tick = now => {
+      const locked = Math.floor((now - t0 - 120) / 28);
+      if (locked < nChars) { drawBars(Math.max(0, locked)); scr = requestAnimationFrame(tick); } else drawBars();
+    };
+    scr = requestAnimationFrame(tick);
+  };
+  const show = () => {
+    if (bc.classList.contains('on')) return;
+    bc.classList.add('on'); bc.setAttribute('aria-pressed', 'true');
+    if (!noMotion) noise(600);
+  };
+  const hide = () => {
+    if (!bc.classList.contains('on')) return;
+    bc.classList.remove('on'); bc.setAttribute('aria-pressed', 'false');
+    noMotion ? drawBars() : lockIn();
+  };
+  const canHover = matchMedia('(hover: hover)').matches;
+  if (canHover) {
+    bc.addEventListener('mouseenter', show);
+    bc.addEventListener('mouseleave', hide);
+  }
+  bc.addEventListener('focus', () => { if (bc.matches(':focus-visible')) show(); });
+  bc.addEventListener('blur', hide);
+  // touch screens: tap toggles between the barcode and the ticker
+  bc.addEventListener('click', () => { if (!canHover) (bc.classList.contains('on') ? hide : show)(); });
 
   /* ---- bottom marquee: thumbnails from /api/thumbs (Figma + Instagram) ---- */
   const track = document.getElementById('thumbTrack');
@@ -230,36 +396,122 @@ footer b{font-weight:700}
   const SAMPLE = ['#ff4d2e,#1b1b1b','#c9f27a,#7fd0c4','#0f5132,#1c1c1c','#16162a,#3b6cff','#ffb347,#ff3d3d',
     '#111,#e9e9e9','#ffc2d1,#ff7aa2','#777,#222','#0b0b0b,#9a9a9a','#cfcfcf,#5a5a5a','#1d1d1d,#b6b0ff','#38ff6b,#ff3ad1'];
 
+  // seeded random so the colour bands look the same on every visit
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const WIDTHS = [1, 1, 1, 2, 2, 2, 3, 3, 4, 4, 5, 6, 7, 9, 11, 15];   // max 15px, mostly thin
+  // A band of solid vertical stripes in colours sampled from the right edge of image A and the left edge of image B
+  function band(a, b, seed) {
+    const ca = a.R || [], cb = b.L || [];
+    if (!ca.length && !cb.length) return null;
+    const r = rng(seed), el = document.createElement('div');
+    el.className = 'band'; el.setAttribute('aria-hidden', 'true');
+    const n = 10 + Math.floor(r() * 12);                                 // 10-21 stripes: tight banding
+    const pick = list => list[Math.min(list.length - 1, Math.floor(Math.pow(r(), 1.6) * list.length))]; // favour each image's main colours
+    for (let k = 0; k < n; k++) {
+      const t = n > 1 ? k / (n - 1) : 0.5;
+      const fromA = cb.length ? (ca.length ? r() < 1 - t : false) : true;
+      const i = document.createElement('i');
+      i.style.width = WIDTHS[Math.floor(r() * WIDTHS.length)] + 'px';
+      i.style.background = pick(fromA ? ca : cb);
+      el.append(i);
+    }
+    return el;
+  }
+
+  function tile(it) {
+    let el;
+    if (it.src) {
+      if (it.href) {
+        el = document.createElement('a');
+        el.href = it.href;
+        el.target = '_blank'; el.rel = 'noopener';
+        el.title = it.source === 'instagram' ? 'View on Instagram' : '';
+      } else {
+        el = document.createElement('div');
+        el.className = 'tile';
+      }
+      const img = document.createElement('img');
+      img.src = it.src; img.alt = it.alt || ''; img.decoding = 'async'; img.draggable = false;
+      el.append(img);
+    } else {
+      el = document.createElement('div');
+      el.className = 'ph';
+      el.style.background = `linear-gradient(135deg,${it.grad})`;
+    }
+    return el;
+  }
+
   function build(items) {
     while (items.length < 16) items = items.concat(items); // fill wide screens
     const frag = document.createDocumentFragment();
-    for (const it of items) {
-      let el;
-      if (it.src) {
-        if (it.href) {
-          el = document.createElement('a');
-          el.href = it.href;
-          el.target = '_blank'; el.rel = 'noopener';
-          el.title = it.source === 'instagram' ? 'View on Instagram' : '';
-        } else {
-          el = document.createElement('div');
-          el.className = 'tile';
-        }
-        const img = document.createElement('img');
-        img.src = it.src; img.alt = it.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
-        el.append(img);
-      } else {
-        el = document.createElement('div');
-        el.className = 'ph';
-        el.style.background = `linear-gradient(135deg,${it.grad})`;
-      }
-      frag.append(el);
-    }
+    items.forEach((it, i) => {
+      frag.append(tile(it));
+      const next = items[(i + 1) % items.length];
+      const bd = it.src && next.src ? band(it, next, i + 7) : null;
+      if (bd) frag.append(bd);
+    });
     const copy = frag.cloneNode(true); // second copy makes the loop seamless
     copy.querySelectorAll('a').forEach(a => { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); });
     track.replaceChildren(frag, copy);
-    track.style.setProperty('--dur', Math.max(25, items.length * 3.2) + 's');
+    startStrip();
   }
+
+  /* ---- the strip scrolls by itself, and can be dragged / flicked by hand ---- */
+  const strip = track.parentElement;
+  let off = 0, vel = 0, drag = null, hover = false, moved = 0, half = 1, running = false;
+  const AUTO = noMotion ? 0 : 32;                      // px per second
+  const measure = () => { half = Math.max(1, track.scrollWidth / 2); };
+  addEventListener('resize', measure);
+  function startStrip() {
+    measure();
+    if (running) return; running = true;
+    let last = performance.now();
+    const tick = now => {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (!drag) {
+        off += vel * dt;
+        vel *= Math.pow(0.04, dt);                     // flick momentum fades out
+        if (Math.abs(vel) < 5) vel = 0;
+        if (!hover && !vel) off += AUTO * dt;
+      }
+      off = ((off % half) + half) % half;
+      track.style.transform = `translate3d(${-off}px,0,0)`;
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+  strip.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  strip.addEventListener('pointerleave', () => { hover = false; });
+  strip.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, y: e.clientY, off, t: performance.now(), lastX: e.clientX, lastT: performance.now(), axis: null };
+    moved = 0; vel = 0;
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.axis && Math.hypot(dx, dy) > 6) {
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+      if (drag.axis === 'x') { strip.classList.add('dragging'); try { strip.setPointerCapture(e.pointerId); } catch (_) {} }
+    }
+    if (drag.axis !== 'x') return;
+    moved = Math.abs(dx);
+    off = drag.off - dx;
+    const now = performance.now();
+    if (now - drag.lastT > 0) vel = -(e.clientX - drag.lastX) / ((now - drag.lastT) / 1000);
+    drag.lastX = e.clientX; drag.lastT = now;
+  });
+  const endDragStrip = () => {
+    if (!drag) return;
+    if (drag.axis !== 'x' || performance.now() - drag.lastT > 80) vel = 0;
+    vel = Math.max(-2500, Math.min(2500, vel));
+    drag = null; strip.classList.remove('dragging');
+  };
+  addEventListener('pointerup', endDragStrip);
+  addEventListener('pointercancel', endDragStrip);
+  // a drag should not count as a click on a thumbnail link
+  strip.addEventListener('click', e => { if (moved > 6) { e.preventDefault(); e.stopPropagation(); } }, true);
+  // trackpads / mouse wheels can scroll it sideways too
+  strip.addEventListener('wheel', e => { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); off += e.deltaX; } }, { passive: false });
 
   // 1) live feed from the server function (when deployed with tokens), 2) the saved snapshot, 3) sample tiles
   const getItems = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(d => d.items && d.items.length ? d.items : Promise.reject());
