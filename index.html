@@ -131,6 +131,8 @@ footer b{font-weight:700}
 @media(max-width:600px){
   .bio{font-size:13px}
   footer p,.credits{font-size:11px}
+  footer .cta{display:block;white-space:nowrap;margin-top:2px}
+  footer p{text-wrap:balance}
   #stage{width:min(78vw,340px)}
   .thumbs{--tw:80px;--th:45px}
 }
@@ -154,7 +156,7 @@ footer b{font-weight:700}
 </main>
 
 <footer>
-  <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that create cultural momentum. <b><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a></b></p>
+  <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that create cultural momentum. <b class="cta"><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a></b></p>
   <!-- Barcode: click/tap it and the bars scramble into a ticker of credits (same width). Edit the lists here. -->
   <button type="button" class="barcode" id="barcode" aria-pressed="false" aria-label="Show clients, awards and speaking engagements">
     <span class="bars" id="bars"></span>
@@ -210,34 +212,35 @@ footer b{font-weight:700}
 
   /* ---- inner voice: in the inverted page, thoughts surface around her head one at a time ---- */
   const MUSINGS = [
- "is good taste just collectively validated subjectivity? and if so, is it really very unique?",
+ "is \"good taste\" just collectively validated subjectivity? and if so, is it really very unique?",
+ "why do we position uniqueness as high value when society frequently dismisses it?",
  "what is taste without context?",
- "perhaps good taste is too agreeable and boundary pushing taste, eclectic and iconoclastic.",
- "i'm drawn to things that take relationships to understand.",
+ "perhaps \"good taste\" is too agreeable and boundary pushing taste is actually eclectic.",
+ "today, i'll be iconoclastic.",
+ "i'm drawn to things that take connection and relationships to understand.",
  "who decides what is worth looking at?",
  "can something be ahead of its time without being misunderstood?",
  "when does discernment become conformity?",
  "familiarity is not a measure of quality.",
+ "popularity is not a measure of validity.",
  "what happens when we remove friction from a passionate process?",
  "curiosity is both my compass and my detour.",
- "how much of myself do i lose when i discover something new?",
- "i have learned a lot through the act of finding my way back.",
+ "how much of myself do i lose when i chase something new?",
+ "i have learned a lot through the act of finding my way back to myself.",
  "is identity discovered, recognized, or consciously constructed?",
  "i am interested in too many things to become one thing.",
- "what if coherence is overrated?",
- "i want to be deliberate without becoming predictable.",
- "every strength casts weakness in it's shadow.",
+ "i want to be deliberate, intentional, strategic without becoming predictable.",
+ "every strength casts weakness in its shadow.",
  "overthinking is criticism of someone who thinks deeply.",
  "what happens when you try to understand yourself through someone else's framework?",
- "how much of success is compatibility with a system?",
- "who determines the appropriate depth of thought?",
+ "success is too often merely compatibility within a system.",
+ "why set a social limit to depth?",
  "what happens when the artificial influences our intuition?",
  "is our intuition still our own? where is the threshold?",
  "what happens to taste when we increasingly encounter the statistically probable?",
  "can the exceptional emerge from an approximation of the collective?",
  "what happens when machines shape the sensibilities that shape machines?",
  "are we outsourcing expression or developing a new one?",
- "how does the synthetic reshape our understanding of the authentic?",
  "what happens to subjectivity in an increasingly homogenized point of view?",
  "creativity to me, will always be a means of making the internal external.",
  "what if we cultivated intuition as much as intelligence?",
