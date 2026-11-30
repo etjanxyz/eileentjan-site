@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eileen Tjan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  quiet gallery wall: one object, one paragraph, lots of air
+   IDEA   a shop window: a sculpture on a plinth you can nudge, never spin
+   PICTURE the 3D object, tilting toward the cursor within a small cone
+   COLOUR and TYPE  white ground, black ink; Archivo Expanded Black for the name, Inter for text
+   LAYOUT object + bio centred, contact + barcode (hover: credits ticker) + thumbnail ticker at the foot */
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#555}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100svh}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* ---------- marquees ---------- */
+.marquee{overflow:hidden;white-space:nowrap;position:relative}
+.marquee .track{display:inline-flex;width:max-content;animation:scroll var(--dur,40s) linear infinite}
+.thumbs:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+.barcode{position:relative;display:inline-block;height:28px;color:var(--ink);text-decoration:none;vertical-align:top}
+.barcode .bars{display:block;height:100%}
+.barcode .bars svg{height:100%;display:block}
+/* credits ticker living inside the barcode's box: black on white, wiped in left to right */
+.credits{position:absolute;inset:0;background:var(--bg);color:var(--ink);font-size:11px;line-height:28px;white-space:nowrap;
+  opacity:0;filter:blur(5px);transition:opacity .3s,filter .35s}
+.credits .track{animation-play-state:paused;align-items:center;height:100%}
+.barcode .bars{transition:filter .4s,opacity .3s .15s}
+.barcode.on .bars{filter:blur(2.5px);opacity:0}
+.barcode.on .credits{opacity:1;filter:blur(0);transition:opacity .35s .25s,filter .45s .25s}
+.barcode.on .credits .track{animation-play-state:running}
+.credits .group{display:inline-flex;align-items:center;gap:6px;padding-right:28px}
+.credits b{font-weight:700}
+.credits .logos{display:inline-flex;align-items:center;gap:12px;margin-left:6px}
+.credits .logos img{display:block;width:auto;height:10px}
+.credits .logos .l-icon{height:15px}.credits .logos .l-apple{height:12px}.credits .logos .l-nike{height:8px}
+
+.thumbs{height:51px;margin-top:22px}
+.thumbs .track{height:100%}
+.thumbs a,.thumbs .ph,.thumbs .tile{display:block;flex:none;width:92px;height:51px;overflow:hidden;background:#eee}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.thumbs a:hover img{transform:scale(1.08)}
+
+/* ---------- hero ---------- */
+main{flex:1;display:grid;place-items:center;padding:24px max(5vw,16px)}
+.hero{position:relative;top:-35px;display:grid;justify-items:center;gap:clamp(20px,3vw,36px);max-width:600px;text-align:center}
+#stage{width:clamp(240px,28vw,380px);aspect-ratio:1/1.15;cursor:pointer;touch-action:pan-y;position:relative}
+#stage.drag{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+#stage .load{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:var(--mute)}
+.bio{margin:-22px 0 0;font-size:13.5px;line-height:1.45;text-wrap:balance}
+.name{font:inherit;text-decoration:none;
+  font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.02em;font-size:1.05em}
+.soon{margin:0;padding-block:18px;line-height:1.2;overflow:visible}
+.email{font-weight:700}
+.scramble.scrambling{display:inline-block;white-space:nowrap;overflow:visible;text-align:left}
+/* cryptic rollover: plain type, letters scramble on hover (see script) */
+.scramble{color:var(--ink);text-decoration:none}
+.scramble .g{filter:blur(1.1px);opacity:.85}
+
+/* click the figure: invert the whole page */
+html{transition:filter .5s ease}
+html.inverted{filter:invert(1)}
+
+/* ---------- footer ---------- */
+footer{text-align:center;font-size:12px;padding-top:12px}
+footer p{margin:0 0 14px}
+footer b{font-weight:700}
+.note{font-size:11px;color:var(--mute);margin:8px 0 0}
+.note:empty{display:none}
+
+@media(max-width:600px){
+  .bio{font-size:13px}
+  #stage{width:min(78vw,340px)}
+  .thumbs{height:45px}.thumbs a,.thumbs .ph,.thumbs .tile{width:80px;height:45px}
+}
+@media(prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+</style>
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+
+<main>
+  <div class="hero">
+    <div id="stage" aria-label="3D figure of Eileen. Move your cursor or drag to tilt it; click to invert the page." role="img"><span class="load">Loading…</span></div>
+    <p class="bio"><a class="name scramble" id="nameBtn" href="https://www.linkedin.com/in/eileen-tjan-49b70a50/" target="_blank" rel="noopener">EILEEN TJAN</a> is a creative director building a multidisciplinary practice across strategy, design, and culture. Her work is grounded in the belief that creativity gains depth through movement between industries, collaborators, and contexts. Today, Eileen takes on a diversity of projects through OTHER STUDIO, her independent office that turns emerging opportunities into lasting impact.</p>
+    <p class="soon" aria-label="Site coming soon"><span aria-hidden="true">~͎̋*_̢̃̒ S͇͓̈̓̂͢i̢͈̠̊ͨ̚̕_̲̗̰̭̦̣͈̾̎̉̆ͦͮͭ͂͞t̢̨͉̠̝͕͈̗̞͍̓͆ͧ̓̈ͪͫ̑̾͛ͪ͘͜͟͠é̸̡̨̟̙̙͉̝̬͎̠͂ͯ̆͆̎͂ͥͭ́ͨ͑ͪ͠͝ C̸̢͖̹̠̹̗̫̲̝̓̾̃̇̅̊̔̋ͤͮ́̚̚͠_o͕̫͔̜̜͒̕m̵̷̢̮̼̫͙̺̟̰͈̲̥͍̙̳͈̜̖̫̟̅͌̎ͨ̌̒̋ͦ͌̈͆͆́̎ͯ͐͌̈́ͨ͗̕͞͠i͉̗͈̲͙̪̗̬̞ͣ̎͌͌̓̐n̴̷̡̧̢̙͍̝͕͖͈̫͙̰͚̲̼̱̹̏ͮ͋̀̅ͭ̀ͪ̆ͯ͘͜͟͡͝ģ̶̵̶͙̰̼͚̮̘̦̹̬͖ͤ̀̂ͪ̀ͪͤ̀̍̀ͩ̋̒̐̋͊̚͘͢͢͝ͅͅ S̴̶̴̡̨̡̢͚͉̪̳̠̻̻͓͇̱͍͂ͯ̑̾ͣ́̂ͧ͆͊͒̀͆ͧ̌̐̌̓́̅͊́̽̍̚ͅö̵̷͔̥͓̱̼̤̻͓̘̱́͐̎ͧ̄̉̓̍̓ͭ̌̂͌͟ͅoͦ̈_̞̜̻͈ͩͮ͘͝_̴̵̧̧̛̱͉̞̭͎͇̝̪͉̑̑̈ͫ̇́ͬ̎͂̋̃̍̉͢͟͠͞͞n̶̵̸̨̛̮̾̿͆͐ͪ̿͋ͦ̋ͩ̈ͥͧͮ̿́͆̋͌͘͜͝͞ͅ *̡̹̖̰͙̘̘ͬͫ̋͒̑̐̒̕͞~̧̛̄</span></p>
+  </div>
+</main>
+
+<footer>
+  <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that capture creative momentum. <b><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a> HER</b></p>
+  <!-- Barcode: hover it and the bars wipe into a ticker of credits (same width). Edit the lists here. -->
+  <a class="barcode" id="barcode" href="mailto:eileen@other-studio.com" aria-label="Email Eileen. Clients, awards and speaking engagements">
+    <span class="bars" id="bars"></span>
+    <span class="marquee credits" aria-hidden="true">
+      <span class="track" id="creditsTrack">
+        <span class="group"><b>Select Employers &amp; Clients:</b>
+          <span class="logos">
+            <img src="assets/logo-openai.png" alt="OpenAI" class="l-openai">
+            <img src="assets/logo-cashapp.png" alt="Cash App" class="l-icon">
+            <img src="assets/logo-square.png" alt="Square" class="l-icon">
+            <img src="assets/logo-apple.png" alt="Apple" class="l-apple">
+            <img src="assets/logo-nike.png" alt="Nike" class="l-nike">
+          </span>
+        </span>
+        <span class="group"><b>Awards:</b> Type Director’s Club, ADDYs, Applied Arts, Berlin Fashion Film Festival Selection, Fashion Film Festival Milan Selection, London Fashion Film Festival Selection, LA Asian Film Festival Selection, Miami Fashion Film Festival Selection, Telly’s</span>
+        <span class="group"><b>Speaking Engagements:</b> Today at Apple, Brand New Conference, First Round, SAIC, UDEM, Columbia College, College for Creative Studies, Design Week Portland</span>
+      </span>
+    </span>
+  </a>
+  <div class="marquee thumbs" aria-label="Recent work"><div class="track" id="thumbTrack"></div></div>
+  <p class="note" id="note"></p>
+</footer>
+
+<script src="assets/thumbs.js"></script>
+<script>
+{
+  /* ---- cryptic rollover: letters cycle through ASCII, then lock in left to right ---- */
+  const GLYPHS = '!"#$%&\'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`{|}~';
+  const noMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const el of document.querySelectorAll('.scramble')) {
+    const final = el.textContent;
+    el.setAttribute('aria-label', final);
+    let raf = 0;
+    const settle = () => { cancelAnimationFrame(raf); el.textContent = final; el.classList.remove('scrambling'); el.style.width = ''; };
+    el.addEventListener('mouseenter', () => {
+      if (noMotion) return;
+      cancelAnimationFrame(raf);
+      el.style.width = el.getBoundingClientRect().width + 'px';
+      el.classList.add('scrambling');
+      const t0 = performance.now();
+      const tick = now => {
+        const locked = Math.floor((now - t0 - 180) / 55);      // ~180ms of pure noise, then one letter every 55ms
+        el.replaceChildren(...[...final].map((ch, i) => {
+          if (ch === ' ' || i < locked) return document.createTextNode(ch);
+          const g = document.createElement('span');
+          g.className = 'g';
+          g.textContent = GLYPHS[Math.random() * GLYPHS.length | 0];
+          return g;
+        }));
+        if (locked < final.length) raf = requestAnimationFrame(tick); else settle();
+      };
+      raf = requestAnimationFrame(tick);
+    });
+    el.addEventListener('mouseleave', settle);
+  }
+
+  /* ---- credits marquee: duplicate content so the loop is seamless ---- */
+  const ct = document.getElementById('creditsTrack');
+  ct.innerHTML += ct.innerHTML;
+  ct.style.setProperty('--dur', Math.max(30, ct.scrollWidth / 2 / 55) + 's');
+
+  /* ---- barcode: decorative bars generated from the email text ---- */
+  const email = document.getElementById('barcode').getAttribute('href').slice(7);
+  const barsEl = document.getElementById('bars');
+  let baseW = 0;   // the real barcode's width; scrambled patterns are squeezed to fit it so nothing jumps
+  const drawBars = (rand = false) => {
+    let x = 0, bars = '';
+    for (const ch of ('*' + email.toUpperCase() + '*')) {
+      const c = rand ? Math.random() * 256 | 0 : ch.charCodeAt(0);
+      for (let i = 0; i < 5; i++) {
+        const w = 1 + ((c >> i) & 1) * 2 + (i % 2);
+        if (i % 2 === 0) bars += `<rect x="${x}" y="0" width="${w}" height="28"/>`;
+        x += w;
+      }
+      x += 1;
+    }
+    if (!rand) baseW = x;
+    barsEl.innerHTML = `<svg viewBox="0 0 ${x} 28" width="${baseW}" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">${bars}</svg>`;
+  };
+  drawBars();
+  const bc = document.getElementById('barcode');
+  // hover: the bars scramble and blur out while the credits blur into focus (and back on leave)
+  let scr = 0;
+  const scrambleBars = (ms, done) => {
+    cancelAnimationFrame(scr);
+    const t0 = performance.now();
+    let last = 0;
+    const tick = now => {
+      if (now - last > 45) { drawBars(true); last = now; }
+      if (now - t0 < ms) scr = requestAnimationFrame(tick); else { drawBars(); done && done(); }
+    };
+    scr = requestAnimationFrame(tick);
+  };
+  const show = () => { if (bc.classList.contains('on')) return; bc.classList.add('on'); if (!noMotion) scrambleBars(450); };
+  const hide = () => { if (!bc.classList.contains('on')) return; bc.classList.remove('on'); if (!noMotion) scrambleBars(300); };
+  bc.addEventListener('mouseenter', show);
+  bc.addEventListener('mouseleave', hide);
+  bc.addEventListener('focus', () => { if (bc.matches(':focus-visible')) show(); });
+  bc.addEventListener('blur', hide);
+  // touch screens: first tap shows the credits, second tap opens email
+  bc.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !bc.classList.contains('on')) { e.preventDefault(); show(); } });
+
+  /* ---- bottom marquee: thumbnails from /api/thumbs (Figma + Instagram) ---- */
+  const track = document.getElementById('thumbTrack');
+  const note = document.getElementById('note');
+  const SAMPLE = ['#ff4d2e,#1b1b1b','#c9f27a,#7fd0c4','#0f5132,#1c1c1c','#16162a,#3b6cff','#ffb347,#ff3d3d',
+    '#111,#e9e9e9','#ffc2d1,#ff7aa2','#777,#222','#0b0b0b,#9a9a9a','#cfcfcf,#5a5a5a','#1d1d1d,#b6b0ff','#38ff6b,#ff3ad1'];
+
+  function build(items) {
+    while (items.length < 16) items = items.concat(items); // fill wide screens
+    const frag = document.createDocumentFragment();
+    for (const it of items) {
+      let el;
+      if (it.src) {
+        if (it.href) {
+          el = document.createElement('a');
+          el.href = it.href;
+          el.target = '_blank'; el.rel = 'noopener';
+          el.title = it.source === 'instagram' ? 'View on Instagram' : '';
+        } else {
+          el = document.createElement('div');
+          el.className = 'tile';
+        }
+        const img = document.createElement('img');
+        img.src = it.src; img.alt = it.alt || ''; img.loading = 'lazy'; img.decoding = 'async';
+        el.append(img);
+      } else {
+        el = document.createElement('div');
+        el.className = 'ph';
+        el.style.background = `linear-gradient(135deg,${it.grad})`;
+      }
+      frag.append(el);
+    }
+    const copy = frag.cloneNode(true); // second copy makes the loop seamless
+    copy.querySelectorAll('a').forEach(a => { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); });
+    track.replaceChildren(frag, copy);
+    track.style.setProperty('--dur', Math.max(25, items.length * 3.2) + 's');
+  }
+
+  // 1) live feed from the server function (when deployed with tokens), 2) the saved snapshot, 3) sample tiles
+  const getItems = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject()).then(d => d.items && d.items.length ? d.items : Promise.reject());
+  const saved = () => (window.THUMBS && window.THUMBS.length ? window.THUMBS : Promise.reject());
+  (location.protocol === 'file:' ? Promise.reject() : getItems('/api/thumbs'))
+    .catch(saved)
+    .then(build)
+    .catch(() => {
+      build(SAMPLE.map(grad => ({ grad })));
+      note.textContent = 'Sample tiles shown: connect Figma and Instagram to fill this strip.';
+    });
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ===== Tweak these ===== */
+const CFG = {
+  mode: 'glb',               // 'glb' = the real 3D model; 'relief' = 2.5D from a cutout image + depth map
+  camAngle: 28,              // degrees the camera looks UP at the figure (0 = straight on)
+  size: 2.5,                   // how large the figure sits in its box
+  metalness: 0.7,            // tame the model's metal map a little
+  image: 'assets/figure.webp',       // relief colour (transparent PNG/WebP cutout)
+  depthMap: 'assets/figure-depth.png', // relief depth (white = near, black = far)
+  depth: 0.24,               // how far the relief puffs out
+  model: 'assets/model.glb', // used when mode is 'glb'
+  modelScript: 'assets/model.js', // same model as a script, used when the page is opened from disk
+  modelFallback: '/_blob/212ad3ca75c0da7d94afb87e235a7c2f', // preview-host copy; harmless elsewhere
+  yaw: 22,        // max left/right turn in degrees (the "slight rotation" limit)
+  pitch: 9,       // max up/down tilt in degrees
+  baseYaw: -20,   // starting turn of the figure (degrees)
+  ease: 0.07,     // 0–1, how quickly it follows (lower = floatier)
+  dragGain: 0.25, // degrees per pixel when dragging
+  idleSway: true  // gentle sway on touch devices / when the cursor is still
+};
+
+const stage = document.getElementById('stage');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const D = THREE.MathUtils.degToRad;
+const clamp = THREE.MathUtils.clamp;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+stage.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+keyLight.position.set(2, 3, 4);
+scene.add(keyLight);
+
+const cam = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+cam.position.set(0, -Math.sin(D(CFG.camAngle)) * 6.2, Math.cos(D(CFG.camAngle)) * 6.2);
+cam.lookAt(0, 0, 0);
+
+const pivot = new THREE.Group();
+scene.add(pivot);
+
+function place(obj) {
+  const box = new THREE.Box3().setFromObject(obj);
+  const size = box.getSize(new THREE.Vector3());
+  obj.position.sub(box.getCenter(new THREE.Vector3()));
+  const holder = new THREE.Group();
+  holder.add(obj);
+  holder.scale.setScalar(CFG.size / Math.max(size.x, size.y, size.z));
+  holder.rotation.y = D(CFG.baseYaw);
+  pivot.add(holder);
+  stage.querySelector('.load')?.remove();
+}
+
+/* Placeholder: a glossy black sculptural blob, until your model is in assets/ */
+function placeholder() {
+  const g = new THREE.IcosahedronGeometry(1, 64);
+  const p = g.attributes.position, v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) {
+    v.fromBufferAttribute(p, i);
+    const n = 0.18 * Math.sin(v.x * 4.1 + v.y * 2.3) * Math.cos(v.z * 3.7 - v.y * 1.9)
+            + 0.07 * Math.sin(v.y * 11 + v.x * 6);
+    v.multiplyScalar(1 + n);
+    v.y *= 1.25;
+    p.setXYZ(i, v.x, v.y, v.z);
+  }
+  g.computeVertexNormals();
+  return new THREE.Mesh(g, new THREE.MeshPhysicalMaterial({
+    color: 0x0b0b0b, metalness: 0.2, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15
+  }));
+}
+
+/* 2.5D relief: the cutout image pushed forward by its depth map, with a darker mirrored back
+   so the edges close up and it reads as a solid object at small angles. */
+async function relief() {
+  const loadImg = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+  const [img, dimg] = await Promise.all([loadImg(CFG.image), loadImg(CFG.depthMap)]);
+  const tex = new THREE.Texture(img);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  tex.needsUpdate = true;
+
+  const c = document.createElement('canvas');
+  c.width = dimg.width; c.height = dimg.height;
+  const ctx = c.getContext('2d');
+  ctx.drawImage(dimg, 0, 0);
+  const px = ctx.getImageData(0, 0, c.width, c.height).data;
+  const sample = (u, v) => {
+    const x = Math.round(u * (c.width - 1)), y = Math.round((1 - v) * (c.height - 1));
+    return px[(y * c.width + x) * 4] / 255;
+  };
+
+  const aspect = img.width / img.height;
+  const segX = 220, segY = Math.round(segX / aspect);
+  const grp = new THREE.Group();
+  for (const [sign, tint] of [[1, 0xffffff], [-0.55, 0x3a3a3a]]) {
+    const g = new THREE.PlaneGeometry(aspect, 1, segX, segY);
+    const p = g.attributes.position, uv = g.attributes.uv;
+    for (let i = 0; i < p.count; i++) p.setZ(i, sign * Math.pow(sample(uv.getX(i), uv.getY(i)), 1.4) * CFG.depth);
+    g.computeVertexNormals();
+    const mat = new THREE.MeshStandardMaterial({
+      map: tex, color: 0x6a6a6a,                        // lit part: gives the form shading as it turns
+      emissive: tint, emissiveMap: tex, emissiveIntensity: sign > 0 ? 0.78 : 0.5, // photo stays true to colour
+      roughness: 0.55, metalness: 0, envMapIntensity: 0.6,
+      alphaTest: 0.5, side: sign > 0 ? THREE.FrontSide : THREE.BackSide, toneMapped: false
+    });
+    grp.add(new THREE.Mesh(g, mat));
+  }
+  return grp;
+}
+
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/libs/draco/');
+if (CFG.mode === 'glb') {
+  const loader = new GLTFLoader().setDRACOLoader(draco);
+  const onModel = gltf => {
+    gltf.scene.traverse(o => { if (o.material) { o.material.metalness *= CFG.metalness; o.material.envMapIntensity = 1.1; } });
+    place(gltf.scene);
+  };
+  const fallback = () => relief().then(place, () => place(placeholder()));
+  // Opened straight from disk, browsers block loading the .glb, so read the same model from a script file instead.
+  const embedded = () => new Promise((ok, no) => {
+    const s = document.createElement('script');
+    s.src = CFG.modelScript;
+    s.onerror = no;
+    s.onload = () => {
+      const bin = Uint8Array.from(atob(window.MODEL_GLB_B64), c => c.charCodeAt(0));
+      loader.parse(bin.buffer, '', ok, no);
+    };
+    document.head.append(s);
+  });
+  const viaFile = () => embedded().then(onModel, () => loader.load(CFG.modelFallback, onModel, undefined, fallback));
+  if (location.protocol === 'file:') viaFile();
+  else loader.load(CFG.model, onModel, undefined, viaFile);
+} else {
+  relief().then(place, () => place(placeholder()));
+}
+
+/* ----- limited rotation ----- */
+const target = { yaw: 0, pitch: 0 }, cur = { yaw: 0, pitch: 0 };
+let lastMove = 0, dragging = false, start = null;
+
+addEventListener('pointermove', e => {
+  if (dragging || e.pointerType === 'touch') return;
+  target.yaw = ((e.clientX / innerWidth) * 2 - 1) * CFG.yaw;
+  target.pitch = ((e.clientY / innerHeight) * 2 - 1) * CFG.pitch;
+  lastMove = performance.now();
+});
+addEventListener('pointerleave', () => { target.yaw = 0; target.pitch = 0; });
+
+stage.addEventListener('pointerdown', e => {
+  dragging = true; stage.classList.add('drag');
+  stage.setPointerCapture(e.pointerId);
+  start = { x: e.clientX, y: e.clientY, yaw: target.yaw, pitch: target.pitch };
+});
+stage.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  target.yaw = clamp(start.yaw + (e.clientX - start.x) * CFG.dragGain, -CFG.yaw, CFG.yaw);
+  target.pitch = clamp(start.pitch + (e.clientY - start.y) * CFG.dragGain, -CFG.pitch, CFG.pitch);
+  lastMove = performance.now();
+});
+const endDrag = () => { dragging = false; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', e => {
+  if (start && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 6) document.documentElement.classList.toggle('inverted');
+  endDrag();
+});
+stage.addEventListener('pointercancel', endDrag);
+
+/* ----- sizing + loop ----- */
+const ro = new ResizeObserver(() => {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h; cam.updateProjectionMatrix();
+});
+ro.observe(stage);
+
+let visible = true;
+new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
+
+renderer.setAnimationLoop(t => {
+  if (!visible) return;
+  let ty = target.yaw, tp = target.pitch;
+  if (CFG.idleSway && !reduce && !dragging && t - lastMove > 2500) {
+    ty = Math.sin(t / 2200) * CFG.yaw * 0.4;
+    tp = Math.sin(t / 3100) * CFG.pitch * 0.3;
+  }
+  cur.yaw += (ty - cur.yaw) * CFG.ease;
+  cur.pitch += (tp - cur.pitch) * CFG.ease;
+  pivot.rotation.set(D(cur.pitch), D(cur.yaw), 0);
+  renderer.render(scene, cam);
+});
+</script>
+</body>
+</html>
