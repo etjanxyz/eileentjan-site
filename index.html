@@ -42,7 +42,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .thumbs:hover .track{animation-play-state:paused}
 @keyframes scroll{to{transform:translateX(-50%)}}
 
-.barcode{position:relative;display:inline-block;height:28px;color:var(--ink);text-decoration:none;vertical-align:top}
+.barcode{position:relative;display:inline-block;height:28px;color:var(--ink);text-decoration:none;vertical-align:top;
+  background:none;border:0;padding:0;margin:0;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.barcode:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .barcode .bars{display:block;height:100%}
 .barcode .bars svg{height:100%;display:block}
 /* credits ticker living inside the barcode's box: black on white, wiped in left to right */
@@ -75,7 +77,7 @@ main{flex:1;display:grid;place-items:center;padding:24px max(5vw,16px)}
 .bio{margin:-22px 0 0;font-size:13.5px;line-height:1.45;text-wrap:balance}
 .name{font:inherit;text-decoration:none;
   font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;letter-spacing:-.02em;font-size:1.05em}
-.soon{margin:0;padding-block:18px;line-height:1.2;overflow:visible}
+.soon{margin:-6px 0 0;padding-block:18px;line-height:1.2;overflow:visible;position:relative;z-index:2;pointer-events:none}
 .email{font-weight:700}
 .scramble.scrambling{display:inline-block;white-space:nowrap;overflow:visible;text-align:left}
 /* cryptic rollover: plain type, letters scramble on hover (see script) */
@@ -95,6 +97,7 @@ footer b{font-weight:700}
 
 @media(max-width:600px){
   .bio{font-size:13px}
+  footer p{font-size:11px}
   #stage{width:min(78vw,340px)}
   .thumbs{height:45px}.thumbs a,.thumbs .ph,.thumbs .tile{width:80px;height:45px}
 }
@@ -119,8 +122,8 @@ footer b{font-weight:700}
 
 <footer>
   <p><b>EILEEN TJAN</b> designs multidisciplinary solutions that capture creative momentum. <b><a class="scramble email" href="mailto:eileen@other-studio.com">EMAIL</a> OR <a class="scramble email" href="https://www.instagram.com/ileensan/" target="_blank" rel="noopener">FOLLOW</a> HER</b></p>
-  <!-- Barcode: hover it and the bars wipe into a ticker of credits (same width). Edit the lists here. -->
-  <a class="barcode" id="barcode" href="mailto:eileen@other-studio.com" aria-label="Email Eileen. Clients, awards and speaking engagements">
+  <!-- Barcode: click/tap it and the bars scramble into a ticker of credits (same width). Edit the lists here. -->
+  <button type="button" class="barcode" id="barcode" aria-pressed="false" aria-label="Show clients, awards and speaking engagements">
     <span class="bars" id="bars"></span>
     <span class="marquee credits" aria-hidden="true">
       <span class="track" id="creditsTrack">
@@ -137,7 +140,7 @@ footer b{font-weight:700}
         <span class="group"><b>Speaking Engagements:</b> Today at Apple, Brand New Conference, First Round, SAIC, UDEM, Columbia College, College for Creative Studies, Design Week Portland</span>
       </span>
     </span>
-  </a>
+  </button>
   <div class="marquee thumbs" aria-label="Recent work"><div class="track" id="thumbTrack"></div></div>
   <p class="note" id="note"></p>
 </footer>
@@ -181,7 +184,7 @@ footer b{font-weight:700}
   ct.style.setProperty('--dur', Math.max(30, ct.scrollWidth / 2 / 55) + 's');
 
   /* ---- barcode: decorative bars generated from the email text ---- */
-  const email = document.getElementById('barcode').getAttribute('href').slice(7);
+  const email = document.querySelector('a.email[href^="mailto:"]').getAttribute('href').slice(7);
   const barsEl = document.getElementById('bars');
   let baseW = 0;   // the real barcode's width; scrambled patterns are squeezed to fit it so nothing jumps
   const drawBars = (rand = false) => {
@@ -214,12 +217,12 @@ footer b{font-weight:700}
   };
   const show = () => { if (bc.classList.contains('on')) return; bc.classList.add('on'); if (!noMotion) scrambleBars(450); };
   const hide = () => { if (!bc.classList.contains('on')) return; bc.classList.remove('on'); if (!noMotion) scrambleBars(300); };
-  bc.addEventListener('mouseenter', show);
-  bc.addEventListener('mouseleave', hide);
-  bc.addEventListener('focus', () => { if (bc.matches(':focus-visible')) show(); });
-  bc.addEventListener('blur', hide);
-  // touch screens: first tap shows the credits, second tap opens email
-  bc.addEventListener('click', e => { if (matchMedia('(hover: none)').matches && !bc.classList.contains('on')) { e.preventDefault(); show(); } });
+  // click / tap toggles between the barcode and the credits ticker
+  bc.addEventListener('click', () => {
+    const on = !bc.classList.contains('on');
+    on ? show() : hide();
+    bc.setAttribute('aria-pressed', on);
+  });
 
   /* ---- bottom marquee: thumbnails from /api/thumbs (Figma + Instagram) ---- */
   const track = document.getElementById('thumbTrack');
