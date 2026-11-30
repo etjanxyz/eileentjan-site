@@ -109,8 +109,8 @@ html.inverted .soon{background-image:radial-gradient(64px 44px at var(--sx) var(
   color:#dab4a0;text-shadow:0 0 12px rgba(218,180,160,.45);opacity:0;animation:haunt var(--dur,12s) ease-in-out forwards}
 @keyframes haunt{
   0%{opacity:0;filter:blur(9px);transform:translateY(14px)}
-  28%{opacity:.92;filter:blur(0);transform:translateY(2px)}
-  62%{opacity:.85;filter:blur(.4px);transform:translateY(-8px)}
+  20%{opacity:.92;filter:blur(0);transform:translateY(4px)}
+  64%{opacity:.86;filter:blur(.4px);transform:translateY(-10px)}
   100%{opacity:0;filter:blur(12px);transform:translateY(-42px)}}
 @media(prefers-reduced-motion:reduce){@keyframes haunt{0%,100%{opacity:0}30%,70%{opacity:.85}}}
 
@@ -283,8 +283,10 @@ footer b{font-weight:700}
     span.textContent = text;
     span.style.setProperty('--dur', dur + 's');
     wrap.append(span); layer.append(wrap);
+    const box = wrap.getBoundingClientRect();
+    if (box.top < 56) wrap.style.top = `calc(${spots[k][1]}% + ${Math.ceil(56 - box.top)}px)`;   // room for the upward drift
     span.addEventListener('animationend', () => wrap.remove());
-    timer = setTimeout(next, dur * 1000 * 0.62);                 // the next surfaces while the last one is drifting away
+    timer = setTimeout(next, dur * 1000 * 0.6);                  // the next starts surfacing just as this one begins to fade
   };
   new MutationObserver(() => {
     const inv = document.documentElement.classList.contains('inverted');
