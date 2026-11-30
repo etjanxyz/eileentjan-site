@@ -276,7 +276,7 @@ footer b{font-weight:700}
     lastSpot = k;
     const text = order[idx++];
     markSeen(text);
-    const dur = 9 + Math.min(6, text.length / 18);          // longer thoughts linger longer (9-15s)
+    const dur = 4.6 + Math.min(1.2, text.length / 70);      // ~2.5-3s readable; longer thoughts get a touch more (4.6-5.8s total)
     const wrap = document.createElement('div'), span = document.createElement('span');
     wrap.className = 'musing';
     wrap.style.left = spots[k][0] + '%'; wrap.style.top = spots[k][1] + '%';
@@ -286,11 +286,11 @@ footer b{font-weight:700}
     const box = wrap.getBoundingClientRect();
     if (box.top < 56) wrap.style.top = `calc(${spots[k][1]}% + ${Math.ceil(56 - box.top)}px)`;   // room for the upward drift
     span.addEventListener('animationend', () => wrap.remove());
-    timer = setTimeout(next, dur * 1000 * 0.6);                  // the next starts surfacing just as this one begins to fade
+    timer = setTimeout(next, dur * 1000 * 0.54);                 // a new thought about every 2.5-3s, surfacing as the last one fades
   };
   new MutationObserver(() => {
     const inv = document.documentElement.classList.contains('inverted');
-    if (inv && !live) { live = true; order = freshOrder(); idx = 0; lastSpot = -1; timer = setTimeout(next, 900); }
+    if (inv && !live) { live = true; order = freshOrder(); idx = 0; lastSpot = -1; timer = setTimeout(next, 350); }
     if (!inv && live) { live = false; clearTimeout(timer); layer.replaceChildren(); }
   }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 
