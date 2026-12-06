@@ -282,7 +282,7 @@ footer b{font-weight:700}
     lastSpot = k;
     const text = order[idx++];
     markSeen(text);
-    const dur = 3.1 + Math.min(1, text.length / 80);        // quick: in fast, ~1.5-2s readable, out fast (3.1-4.1s total)
+    const dur = 4.7 + Math.min(1, text.length / 80);        // ~3s+ readable, quick in, gentle out (4.7-5.7s total)
     const wrap = document.createElement('div'), span = document.createElement('span');
     wrap.className = 'musing';
     wrap.style.left = spots[k][0] + '%'; wrap.style.top = spots[k][1] + '%';
@@ -292,7 +292,7 @@ footer b{font-weight:700}
     const box = wrap.getBoundingClientRect();
     if (box.top < 56) wrap.style.top = `calc(${spots[k][1]}% + ${Math.ceil(56 - box.top)}px)`;   // room for the upward drift
     span.addEventListener('animationend', () => wrap.remove());
-    timer = setTimeout(next, dur * 1000 * 0.52);                 // a new thought about every 1.6-2.1s
+    timer = setTimeout(next, dur * 1000 * 0.66);                 // the next arrives as this one dissolves (~3.1-3.8s)
   };
   new MutationObserver(() => {
     const inv = document.documentElement.classList.contains('inverted');
